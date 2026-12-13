@@ -37,6 +37,8 @@ def validate(line: str) -> list[str]:
         problems.append("line must be a single line")
     if len(line) > MAX_CHARS:
         problems.append(f"line is {len(line)} chars, over the {MAX_CHARS} limit")
+    if any(ord(ch) < 32 for ch in line):
+        problems.append("line contains control characters")
     line.encode("utf-8")
     return problems
 
